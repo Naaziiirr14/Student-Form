@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 20px auto;
+            width: 500px;
+        }
+        td, th {
+            border: 1px solid black;
+            padding: 10px;
+        }
+        th {
+            background-color: #ddd;
+        }
+        .btn {
+            background-color: #2ecc71;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+        .deleteBtn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>STUDENT FORM</h1>
+
+<!-- FORM TABLE -->
+<table>
+    <tr>
+        <th>Name</th>
+        <td><input type="text" id="name"></td>
+    </tr>
+    <tr>
+        <th>Age</th>
+        <td><input type="number" id="age"></td>
+    </tr>
+    <tr>
+        <th>Gender</th>
+        <td>
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </td>
+    </tr>
+    <tr>
+        <th>Course</th>
+        <td>
+            <select id="course">
+                <option>JavaScript</option>
+                <option>Python</option>
+                <option>Java</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td><input type="email" id="email"></td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <button class="btn" onclick="saveData()">Save</button>
+        </td>
+    </tr>
+</table>
+
+<!-- OUTPUT TABLE -->
+<table id="dataTable">
+    <tr>
+        <th>NAME</th>
+        <th>AGE</th>
+        <th>COURSE</th>
+        <th>GENDER</th>
+        <th>EMAIL</th>
+        <th>ACTION</th>
+    </tr>
+</table>
+
+<script>
+function saveData() {
+    // get values
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let course = document.getElementById("course").value;
+    let email = document.getElementById("email").value;
+
+    let gender = document.querySelector('input[name="gender"]:checked');
+    gender = gender ? gender.value : "";
+
+    // create row
+    let table = document.getElementById("dataTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = age;
+    row.insertCell(2).innerHTML = course;
+    row.insertCell(3).innerHTML = gender;
+    row.insertCell(4).innerHTML = email;
+
+    // delete button
+    let deleteCell = row.insertCell(5);
+    deleteCell.innerHTML = '<button class="deleteBtn" onclick="deleteRow(this)">Delete</button>';
+
+    // clear form
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("email").value = "";
+}
+
+function deleteRow(btn) {
+    let row = btn.parentNode.parentNode;
+    row.remove();
+}
+</script>
+
+</body>
+</html>
